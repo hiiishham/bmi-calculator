@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url(52aa450fa4b23034a3ebe4845def96a7.jpg);
+            background-color: #f0f2f5;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;  
+        }
+        .calculator-container {
+            background: linear-gradient(244deg, rgb(3, 3, 95) 2%, rgb(128, 68, 158) 45%, rgb(36, 10, 120) 97%);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 300px;
+        }
+        h1 {
+            text-align: center;
+            color: #ffffff;
+            margin-top: 5px;
+            margin-bottom: 20px;
+            font-size: 20px;
+            font-family:Verdana, Geneva, Tahoma, sans-serif;
+            font-weight:bolder;
+
+        }
+        .input-group {
+            margin-bottom: 12px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            /* font-weight: bold; */
+            font-size: 15px;
+            color: #ffffe5;
+            align-items: center;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif ;
+        }
+        input[type="number"] {
+            background: #fbfafac7;
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ffffff;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+            
+        }
+        input::placeholder{
+            color: rgb(146, 146, 146);
+        }
+        .gender-group {
+            margin-bottom: 15px;
+        }
+        .gender-options {
+            display: flex;
+            align-items: center;
+            gap: 15px; 
+            margin-top: 5px;
+        }
+        .gender-options div {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        input[type="radio"] {
+            accent-color: #007bff;
+        }
+        button {
+            width: 100%;
+            padding: 10px; 
+            background-color: #409b3d;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        button:hover {
+            background-color: #5731ff;
+        }
+        .result-container {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 14px;
+            display: none; 
+            line-height: 1.4;
+        }
+        .underweight { background-color: #eaf5ff; color: #004085; }
+        .normal { background-color: #d4edda; color: #155724; }
+        .overweight { background-color: #fff3cd; color: #856404; }
+        .obese { background-color: #f8d7da; color: #721c24; }
+        .error-message {
+            color: #eccfcf;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+      
+    </style>
+</head>
+<body>
+<body>
+
+    <div class="calculator-container">
+        <h1>CHECK &nbsp; YOUR &nbsp; BMI !</h1>
+
+        <div class="input-group">
+            <label for="age">Age</label>
+            <input type="number" id="age" placeholder=" 2 - 120">
+        </div>
+
+        <div class="gender-group">
+            <label>Gender</label>
+            <div class="gender-options">
+                <div>
+                    <input type="radio" id="male" name="gender" value="male" checked style="margin-top: -5px;">
+                    <label for="male" id="male">Male</label>
+                </div>
+                <div>
+                    <input type="radio" id="female" name="gender" value="female" style="margin-top: -5px;" >
+                    <label for="female">Female</label>
+                </div>
+            </div>
+        </div>
+        <hr style="border: 1px solid #b6afaf;">
+        <br>
+        <div class="input-group">
+            <label for="height">Height (cm)</label>
+            <input type="number" id="height" placeholder=" enter your height">
+        </div>
+        <div class="input-group">
+            <label for="weight">Weight (kg)</label>
+            <input type="number" id="weight" placeholder=" enter your weight">
+        </div>
+        <button onclick="calculateBMI()">Calculate</button>
+        <div class="result-container" id="result"></div>
+        <div class="error-message" id="error"></div>
+    </div>
+
+    <script>
+        function calculateBMI() {
+            const age = document.getElementById('age').value;
+            const height = document.getElementById('height').value;
+            const weight = document.getElementById('weight').value;
+            const resultDiv = document.getElementById('result');
+            const errorDiv = document.getElementById('error');
+
+            errorDiv.innerHTML = '';
+            resultDiv.style.display = 'none';
+            resultDiv.className = 'result-container';
+
+            if (age === '' || height === '' || weight === '') {
+                errorDiv.innerHTML = 'Please fill in all fields.';
+                return;
+            }
+            if (age <= 0 || height <= 0 || weight <= 0) {
+                errorDiv.innerHTML = 'Please enter valid numbers.';
+                return;
+            }
+
+            const heightInMeters = height / 100;
+            const bmi = (weight / (heightInMeters * heightInMeters)).toFixed(2);
+
+            let category = '';
+            let categoryClass = '';
+
+            if (bmi < 18.5) {
+                category = 'Underweight';
+                categoryClass = 'underweight';
+            } else if (bmi >= 18.5 && bmi <= 24.9) {
+                category = 'Normal weight';
+                categoryClass = 'normal';
+            } else if (bmi >= 25 && bmi <= 29.9) {
+                category = 'Overweight';
+                categoryClass = 'overweight';
+            } else {
+                category = 'Obese';
+                categoryClass = 'obese';
+            }
+
+            resultDiv.innerHTML = `Your BMI is <strong>${bmi}</strong><br>Category: <strong>${category}</strong>`;
+            resultDiv.classList.add(categoryClass);
+            resultDiv.style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
